@@ -1,0 +1,54 @@
+# Performance Test Configuration
+# Adjust these based on your testing needs
+
+targets:
+  local:
+    host: "http://localhost:8000"
+    description: "Local development API"
+  
+  staging:
+    host: "https://staging-api.example.com"
+    description: "Staging environment"
+  
+  prod:
+    host: "https://api.example.com"
+    description: "Production (be careful!)"
+
+# Test execution settings
+execution:
+  default_users: 10
+  default_spawn_rate: 2
+  default_duration: "2m"
+
+# Performance thresholds
+thresholds:
+  max_response_time_ms: 1000
+  max_failure_rate_percent: 1.0
+  min_requests_per_second: 10
+
+# Test scenarios
+scenarios:
+  smoke:
+    users: 5
+    duration: "30s"
+    spawn_rate: 1
+  
+  load:
+    users: 50
+    duration: "5m"
+    spawn_rate: 5
+  
+  stress:
+    users: 200
+    duration: "10m"
+    spawn_rate: 10
+  
+  spike:
+    users: 100
+    duration: "2m"
+    spawn_rate: 50
+  
+  endurance:
+    users: 20
+    duration: "30m"
+    spawn_rate: 1
